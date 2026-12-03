@@ -17,6 +17,74 @@ if (hamburger && navLinks) {
   });
 }
 
+// ===== NCBI INFORMATION SLIDER =====
+const infoSlides = Array.from(document.querySelectorAll('.info-slide'));
+const sliderDots = document.querySelector('.slider-dots');
+const sliderArrows = document.querySelectorAll('[data-slider-direction]');
+let activeSlideIndex = 0;
+let sliderTimer;
+
+if (infoSlides.length && sliderDots) {
+  infoSlides.forEach((slide, index) => {
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = `slider-dot${index === 0 ? ' is-active' : ''}`;
+    dot.setAttribute('aria-label', `Show highlight ${index + 1}`);
+    dot.setAttribute('aria-selected', index === 0 ? 'true' : 'false');
+    dot.addEventListener('click', () => {
+      showSlide(index);
+      restartSlider();
+    });
+    sliderDots.appendChild(dot);
+  });
+
+  const dots = Array.from(sliderDots.children);
+
+  function showSlide(nextIndex) {
+    activeSlideIndex = (nextIndex + infoSlides.length) % infoSlides.length;
+    infoSlides.forEach((slide, index) => {
+      const isActive = index === activeSlideIndex;
+      slide.classList.toggle('is-active', isActive);
+      slide.setAttribute('aria-hidden', String(!isActive));
+      dots[index].classList.toggle('is-active', isActive);
+      dots[index].setAttribute('aria-selected', String(isActive));
+    });
+  }
+
+  function restartSlider() {
+    window.clearInterval(sliderTimer);
+    sliderTimer = window.setInterval(() => showSlide(activeSlideIndex + 1), 5500);
+  }
+
+  sliderArrows.forEach(arrow => {
+    arrow.addEventListener('click', () => {
+      const direction = arrow.dataset.sliderDirection === 'next' ? 1 : -1;
+      showSlide(activeSlideIndex + direction);
+      restartSlider();
+    });
+  });
+
+  restartSlider();
+}
+
+// ===== APPLICATION ENQUIRY VIA WHATSAPP =====
+const applicationForm = document.getElementById('applicationForm');
+
+if (applicationForm) {
+  applicationForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const formData = new FormData(applicationForm);
+    const enquiry = [
+      'Hello NCBI, I would like to start an application.',
+      `Name: ${formData.get('name')}`,
+      `Email: ${formData.get('email')}`,
+      `Phone: ${formData.get('phone')}`,
+      `Programme: ${formData.get('programme')}`
+    ].join('\n');
+    window.open(`https://wa.me/2348165627919?text=${encodeURIComponent(enquiry)}`, '_blank', 'noopener');
+  });
+}
+
 // ===== FAQ ACCORDION =====
 const faqItems = document.querySelectorAll('.faq-item');
 

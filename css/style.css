@@ -1,4 +1,13 @@
 /* ===== RESET & BASE ===== */
+:root {
+  --ink: #11283f;
+  --ink-soft: #23425f;
+  --paper: #f8f6f0;
+  --paper-deep: #ece7db;
+  --accent: #9b7b45;
+  --text: #3f454a;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -7,14 +16,14 @@
 
 body {
   font-family: 'Lato', sans-serif;
-  color: #2b2b2b;
+  color: var(--text);
   line-height: 1.7;
-  background-color: #fdfcf9;
+  background-color: var(--paper);
 }
 
 h1, h2, h3 {
   font-family: 'Playfair Display', serif;
-  color: #0a1f44;
+  color: var(--ink);
 }
 
 a {
@@ -30,9 +39,21 @@ section {
   padding: 70px 8%;
 }
 
+/* Subtle movement keeps the page alive without distracting from the content. */
+.reveal {
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
 /* ===== HEADER / NAV ===== */
 header {
-  background-color: #ffffff;
+  background-color: rgba(255,255,255,0.96);
   padding: 12px 8%;
   position: sticky;
   top: 0;
@@ -50,8 +71,9 @@ nav {
 
 .logo {
   display: flex;
-  align-items: center;
-  gap: 10px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
 }
 
 .logo img {
@@ -61,13 +83,12 @@ nav {
 }
 
 .logo-name {
-  display: flex;
-  flex-direction: column;
-  color: #0a1f44;
+  color: var(--ink);
   font-family: 'Playfair Display', serif;
-  font-size: 0.95rem;
+  font-size: 0.78rem;
   font-weight: 700;
   line-height: 1.15;
+  max-width: 120px;
 }
 
 .nav-links {
@@ -76,7 +97,7 @@ nav {
 }
 
 .nav-links a {
-  color: #0a1f44;
+  color: var(--ink);
   font-size: 0.92rem;
   font-weight: 600;
   letter-spacing: 0.3px;
@@ -85,7 +106,7 @@ nav {
 }
 
 .nav-links a:hover {
-  color: #a8791f;
+  color: var(--accent);
 }
 
 .nav-buttons {
@@ -132,7 +153,7 @@ nav {
     radial-gradient(circle at 82% 20%, rgba(212, 175, 55, 0.2), transparent 22%),
     repeating-linear-gradient(174deg, rgba(91, 68, 27, 0.03) 0 1px, transparent 1px 10px),
     linear-gradient(135deg, #fbf7ed 0%, #f0e4ca 100%);
-  color: #0a1f44;
+  color: var(--ink);
   text-align: left;
   padding: 105px 10%;
   position: relative;
@@ -201,14 +222,17 @@ nav {
 }
 
 .hero-emblem {
-  min-height: 290px;
+  width: min(320px, 100%);
+  aspect-ratio: 1;
+  min-height: 0;
+  justify-self: end;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 20px;
   background: #0a1f44;
-  border-radius: 2px;
+  border-radius: 50%;
   box-shadow: inset 0 0 0 11px rgba(255,255,255,0.06), 0 18px 32px rgba(10,31,68,0.18);
   position: relative;
 }
@@ -222,16 +246,16 @@ nav {
 
 .hero-emblem::before {
   width: 1px;
-  height: 58%;
-  top: 21%;
-  left: 12%;
+  height: 62%;
+  top: 19%;
+  left: 20%;
 }
 
 .hero-emblem::after {
-  width: 58%;
+  width: 62%;
   height: 1px;
-  left: 21%;
-  bottom: 14%;
+  left: 19%;
+  bottom: 20%;
 }
 
 .hero-emblem img {
@@ -253,6 +277,172 @@ nav {
   font-style: italic;
   line-height: 1.45;
   text-align: center;
+}
+
+/* ===== INTERNAL PAGES ===== */
+.page-hero {
+  background: linear-gradient(135deg, var(--paper), var(--paper-deep));
+  text-align: center;
+  padding: 105px 8% 90px;
+}
+
+.page-hero h1 {
+  font-size: clamp(2.4rem, 5vw, 4.1rem);
+  line-height: 1.15;
+  max-width: 900px;
+  margin: 0 auto 18px;
+}
+
+.page-hero > p:last-child {
+  color: #555;
+  font-size: 1.1rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.content-section {
+  max-width: 1180px;
+  margin: 0 auto;
+}
+
+.two-column-content {
+  display: grid;
+  grid-template-columns: 0.75fr 1.25fr;
+  gap: 74px;
+  align-items: start;
+}
+
+.two-column-content h2,
+.language-section h2 {
+  font-size: 2.15rem;
+  line-height: 1.25;
+}
+
+.two-column-content p + p {
+  margin-top: 18px;
+}
+
+.founder-section {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.8fr) minmax(0, 1.2fr);
+  gap: 64px;
+  align-items: center;
+  background: #fff;
+}
+
+.founder-photo-placeholder {
+  min-height: 390px;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  color: var(--accent);
+  font-family: 'Playfair Display', serif;
+  font-size: 1.35rem;
+  line-height: 1.4;
+  border: 1px solid #d9cfbb;
+  background: linear-gradient(145deg, #f6f1e6, #e8decb);
+}
+
+.founder-section h2 {
+  font-size: 2.2rem;
+  margin-bottom: 16px;
+}
+
+.founder-section p:not(.section-eyebrow) {
+  color: #555;
+}
+
+.founder-note {
+  color: var(--accent) !important;
+  font-size: 0.9rem;
+  font-style: italic;
+  margin-top: 18px;
+}
+
+.language-section {
+  background: var(--paper-deep);
+  max-width: none;
+  text-align: center;
+}
+
+.language-section > p:not(.section-eyebrow) {
+  max-width: 610px;
+  margin: 14px auto 24px;
+  color: #555;
+}
+
+.language-list {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.language-pill {
+  border: 1px solid #c7b997;
+  background: rgba(255,255,255,0.55);
+  color: var(--ink);
+  padding: 10px 16px;
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+.language-pill small {
+  color: var(--accent);
+  margin-left: 6px;
+}
+
+.language-pill.is-current {
+  background: var(--ink);
+  border-color: var(--ink);
+  color: #fff;
+}
+
+.page-cta {
+  background: var(--ink);
+  text-align: center;
+  padding: 72px 8%;
+}
+
+.page-cta h2 {
+  color: #fff;
+  font-size: 2rem;
+  margin-bottom: 22px;
+}
+
+.page-cta .btn-primary {
+  background: var(--accent);
+}
+
+.contact-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px;
+  max-width: 1050px;
+  margin: 0 auto;
+}
+
+.contact-grid article {
+  padding: 38px;
+  border: 1px solid #ddd4c1;
+  background: #fff;
+}
+
+.contact-grid h2 {
+  font-size: 1.75rem;
+  margin-bottom: 14px;
+}
+
+.contact-grid p:not(.section-eyebrow) {
+  color: #555;
+  margin-bottom: 20px;
+}
+
+.contact-detail {
+  display: block;
+  color: var(--ink);
+  font-weight: 700;
+  margin-bottom: 20px;
 }
 
 /* ===== INSTITUTE HIGHLIGHTS SLIDER ===== */
@@ -1350,7 +1540,8 @@ footer {
   }
 
   .hero-emblem {
-    min-height: 210px;
+    width: 240px;
+    justify-self: center;
   }
 
   .info-slider {
@@ -1381,6 +1572,13 @@ footer {
   .footer-main {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  .two-column-content,
+  .contact-grid,
+  .founder-section {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
 }
 
 @media (max-width: 520px) {
@@ -1393,7 +1591,7 @@ footer {
   }
 
   .hero-emblem {
-    min-height: 180px;
+    width: 190px;
   }
 
   .welcome-card {
